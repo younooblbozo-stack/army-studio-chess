@@ -1,0 +1,70 @@
+/* Army Chess Arena — stylesheet (rebuilt: the original CSS file was not provided).
+   If you want to keep Gemini's CSS, keep it and copy only the block marked
+   "PARASITE ADDITIONS" at the bottom into it. */
+:root {
+  --bg: #0f1412; --panel: #171f1b; --panel-2: #1e2823; --text: #e7efe9; --muted: #93a39a;
+  --accent: #84cc16; --accent-2: #22d3ee; --danger: #ef4444;
+  --light: #ead9b5; --dark: #a77c52;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 20% -10%, #1f3a22 0%, var(--bg) 60%); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
+header { text-align: center; padding: 22px 16px 6px; }
+header h1 { margin: 4px 0; font-size: clamp(26px, 5vw, 40px); letter-spacing: .5px; }
+header p { margin: 0; color: var(--muted); }
+.eyebrow { font-size: 11px; letter-spacing: 3px; color: var(--accent); font-weight: 700; }
+main { display: grid; grid-template-columns: minmax(300px, 1.2fr) minmax(300px, 1fr); gap: 18px; max-width: 1180px; margin: 14px auto 40px; padding: 0 14px; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid #2a372f; border-radius: 16px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+
+.board-frame { border-radius: 10px; overflow: hidden; border: 3px solid #2d3b32; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1/1; }
+.sq { position: relative; border: 0; padding: 0; margin: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; font: inherit; }
+.sq.light { background: var(--light); } .sq.dark { background: var(--dark); }
+.sq.last-move::after { content: ""; position: absolute; inset: 0; background: rgba(250, 204, 21, .35); pointer-events: none; }
+.sq.selected { box-shadow: inset 0 0 0 4px #38bdf8; }
+.sq.target::before { content: ""; position: absolute; width: 26%; height: 26%; border-radius: 50%; background: rgba(0,0,0,.28); z-index: 3; }
+.sq.capture { box-shadow: inset 0 0 0 4px var(--danger); }
+.sq.special { box-shadow: inset 0 0 0 4px #22c55e; }
+.sq.special::before { content: ""; position: absolute; width: 24%; height: 24%; border-radius: 50%; background: rgba(34,197,94,.65); z-index: 3; }
+.coord-rank, .coord-file { position: absolute; font-size: 10px; font-weight: 700; color: rgba(0,0,0,.55); pointer-events: none; z-index: 1; }
+.coord-rank { top: 2px; left: 3px; } .coord-file { bottom: 1px; right: 3px; }
+
+.piece-wrap { position: relative; width: 88%; height: 88%; display: flex; align-items: center; justify-content: center; z-index: 2; }
+.piece-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+button { font: inherit; }
+.controls button, .primary { background: var(--panel-2); color: var(--text); border: 1px solid #36483d; padding: 8px 12px; border-radius: 10px; cursor: pointer; }
+.controls button:hover:not(:disabled) { border-color: var(--accent); }
+.controls button:disabled { opacity: .6; cursor: not-allowed; }
+.controls .primary { background: var(--accent); color: #10200a; border-color: transparent; font-weight: 700; }
+.controls .active { background: #365314; border-color: var(--accent); }
+.controls .ai-btn { border-color: #6d4aa8; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+.dot-std { background: #475569; } .dot-cap { background: var(--danger); } .dot-spc { background: #22c55e; }
+
+.side-panel { display: flex; flex-direction: column; gap: 12px; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 12px; color: var(--muted); }
+select { background: var(--panel-2); color: var(--text); border: 1px solid #36483d; border-radius: 8px; padding: 8px; font: inherit; }
+.army-card { background: var(--panel-2); border: 1px solid #2f4036; border-radius: 10px; padding: 10px; font-size: 13px; line-height: 1.45; color: #cfe0d4; }
+.status { background: #10180f; border-left: 4px solid var(--accent); padding: 10px 12px; border-radius: 8px; font-size: 14px; min-height: 42px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+.log-title { margin: 4px 0 0; font-size: 14px; letter-spacing: 1px; color: var(--accent); }
+.moves { background: #0c120e; border: 1px solid #2a372f; border-radius: 10px; padding: 10px; font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; max-height: 280px; overflow-y: auto; color: #b9cdbf; }
+
+/* ===== PARASITE ADDITIONS ===== */
+.dot-inf { background: #a3e635; box-shadow: 0 0 6px #a3e635; }
+.puppet-btn.ready { background: #4c1d95 !important; border-color: #c084fc !important; animation: pulse 1.1s ease-in-out infinite; }
+.sq.puppet-target::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 3px #c084fc; background: rgba(192,132,252,.22); animation: pulse 1.1s ease-in-out infinite; pointer-events: none; z-index: 4; }
+.para-badge { position: absolute; top: -2px; right: -2px; font-size: clamp(9px, 1.7vw, 15px); line-height: 1; z-index: 4; filter: drop-shadow(0 1px 1px rgba(0,0,0,.6)); }
+.size-badge { position: absolute; bottom: 0; left: 1px; min-width: 14px; height: 14px; border-radius: 7px; background: #365314; color: #ecfccb; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; z-index: 4; }
+.egg-badge { position: absolute; bottom: 0; right: 0; background: rgba(0,0,0,.6); color: #fde68a; font-size: 10px; border-radius: 6px; padding: 0 3px; z-index: 4; }
+.infect-badge { position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%); background: #365314; color: #d9f99d; border: 1px solid #a3e635; font-size: 10px; font-weight: 800; border-radius: 8px; padding: 0 4px; z-index: 5; white-space: nowrap; }
+.piece-wrap.infected .piece-svg { filter: drop-shadow(0 0 5px #a3e635) hue-rotate(40deg) saturate(1.6); animation: throb 1s ease-in-out infinite; }
+.para-larva .piece-svg, .para-worm .piece-svg, .para-splitter .piece-svg, .para-blob .piece-svg, .para-mother .piece-svg, .para-egg .piece-svg { filter: drop-shadow(0 0 3px rgba(132,204,22,.75)); }
+@keyframes pulse { 50% { opacity: .55; } }
+@keyframes throb { 50% { transform: scale(1.06); } }
